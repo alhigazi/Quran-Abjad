@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+._*
+
+# Visual Studio build outputs
+bin/
+obj/
+*.suo
+*.user
+
+# Office / Access lock and temp files
+~$*
+*.ldb
+*.laccdb
+
+# Incomplete downloads
+*.partial
+
+# Files too large for GitHub (over 50 MB), kept only on the local disk
+/Quran.accdb
+/quran/QuranDataset - ToDrHegazi.accdb
+/quran/stem/quran.accdb
+/quran/stem/Backup of quran.accdb
+/quran/data/fatiha.accdb
+/quran/data/qyran.accdb
+/quran/data/QuranDatasetDr.HegaziAnwer - Update07102014.accdb
+/quran/project/WindowsApplication1/quran.accdb
+/quran/TvQuran.com__Abdulbasit_Mjwd.zip

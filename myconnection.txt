@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<connectors >
+	<connector name="Access" database="Access" driver_class="net.ucanaccess.jdbc.UcanaccessDriver" driver_jar="ucanaccess-5.0.1.jar" driver_desc="Standard" host="localhost" port="0" instance="E:/Quran Project/Quran.accdb" />
+</connectors>

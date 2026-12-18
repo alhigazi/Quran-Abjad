@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<project name="Access" id="Project-1d77" database="Access" >
+	<schema name="Default" >
+		<table name="LetterWaight" >
+			<column name="ID" type="INTEGER" length="32" decimal="0" jt="4" mandatory="y" />
+			<column name="Letter" type="VARCHAR" length="255" decimal="0" jt="12" />
+			<column name="Waight" type="INTEGER" length="32" decimal="0" jt="4" >
+				<defo><![CDATA[0]]></defo>
+			</column>
+			<index name="SYS_PK_10397" unique="PRIMARY_KEY" >
+				<column name="ID" />
+			</index>
+		</table>
+		<table name="Letter_waight" >
+			<column name="ID1" type="INTEGER" length="32" decimal="0" jt="4" mandatory="y" />
+			<column name="ID" type="SMALLINT" length="16" decimal="0" jt="5" />
+			<column name="Letter" type="VARCHAR" length="255" decimal="0" jt="12" />
+			<column name="Waight" type="DOUBLE" length="64" decimal="0" jt="8" />
+			<index name="SYS_PK_10392" unique="PRIMARY_KEY" >
+				<column name="ID1" />
+			</index>
+		</table>
+		<table name="Q_letter" >
+			<column name="SuraID" type="DOUBLE" length="64" decimal="0" jt="8" mandatory="y" />
+			<column name="VerseID" type="DOUBLE" length="64" decimal="0" jt="8" mandatory="y" />
+			<column name="WordID" type="DOUBLE" length="64" decimal="0" jt="8" mandatory="y" />
+			<column name="LetterID" type="DOUBLE" length="64" decimal="0" jt="8" mandatory="y" />
+			<column name="WordText" type="VARCHAR" length="255" decimal="0" jt="12" />
+			<column name="WordRoot1" type="VARCHAR" length="255" decimal="0" jt="12" />
+			<column name="Wordlength" type="DOUBLE" length="64" decimal="0" jt="8" />
+			<column name="LetterText" type="VARCHAR" length="255" decimal="0" jt="12" />
+			<column name="LetterWaight" type="INTEGER" length="32" decimal="0" jt="4" >
+				<defo><![CDATA[0]]></defo>
+			</column>
+			<index name="SYS_PK_10405" unique="PRIMARY_KEY" >
+				<column name="SuraID" />
+				<column name="VerseID" />
+				<column name="WordID" />
+				<column name="LetterID" />
+			</index>
+			<index name="Q_LETTER_LETTERID" unique="NORMAL" >
+				<column name="LetterID" />
+			</index>
+			<index name="Q_LETTER_SURAID" unique="NORMAL" >
+				<column name="SuraID" />
+			</index>
+			<index name="Q_LETTER_VERSEID" unique="NORMAL" >
+				<column name="VerseID" />
+			</index>
+			<index name="Q_LETTER_WORDID" unique="NORMAL" >
+				<column name="WordID" />
+			</index>
+		</table>
+	</schema>
+	<layout name="Main Layout" id="Layout-3e" show_relation="columns" >
+		<entity schema="Default" name="LetterWaight" color="BED3F4" x="48" y="288" />
+		<entity schema="Default" name="Letter_waight" color="BED3F4" x="48" y="80" />
+		<entity schema="Default" name="Q_letter" color="BED3F4" x="240" y="80" />
+		<group name="Letter_waight" color="ECF0F7" >
+			<entity schema="Default" name="Letter_waight" />
+			<entity schema="Default" name="Q_letter" />
+			<entity schema="Default" name="LetterWaight" />
+		</group>
+	</layout>
+	<layout name="~Layout with Sample Tools" id="Layout-1dff" show_column_type="y" show_relation="columns" >
+		<entity schema="Default" name="LetterWaight" color="BED3F4" x="48" y="256" />
+		<entity schema="Default" name="Letter_waight" color="BED3F4" x="48" y="48" />
+		<entity schema="Default" name="Q_letter" color="BED3F4" x="288" y="48" />
+		<script name="SQL Editor" id="Editor-c7b" language="SQL" >
+			<string><![CDATA[SELECT ID, Letter, Waight
+FROM
+	LetterWaight t;]]></string>
+		</script>
+		<browser id="Browse-f92" name="Relational Data Explorer" confirm_updates="y" >
+			<browse_table schema="Default" entity="LetterWaight" x="20" y="20" width="400" height="300" />
+		</browser>
+		<query id="Query-682" name="Query Builder" >
+			<query_table schema="Default" name="LetterWaight" alias="l" x="48" y="48" >
+				<column name="ID" />
+				<column name="Letter" />
+				<column name="Waight" />
+			</query_table>
+		</query>
+		<form name="Report" id="Report-18c7" template="Page" css="container-fluid" view="frame" >
+			<var name="samplePageNumber" type="4" value="0" mandatory="n" />
+			<var name="sampleRecordsPerPage" type="4" value="100" mandatory="n" />
+			<body name="Body" template="Grid" pos="0,0,0,0,f,f" layout="{{-2,-2,-2,-2,-1},{-2,-2,-2,-2}}" scroll="n" html="n" >
+				<cell type="label" name="Letterwaight Data" template="H3" pos="0,0,1,0,l,c" />
+				<cell type="chart" name="Pie" template="Pie" pos="0,1,4,1,l,c" max_records="20" >
+					<form_script type="DataSource" language="SQL" >
+						<var name="ID" type="4" />
+						<var name="Letter" />
+						<var name="Waight" type="4" />
+						<script ><![CDATA[SELECT * FROM LetterWaight]]></script>
+					</form_script>
+					<param name="i0" value="Letter" />
+					<param name="width" value="100%" />
+					<param name="v0" value="ID" />
+					<param name="title" value="Sample Chart" />
+					<param name="height" value="400px" />
+				</cell>
+				<tableview name="sample" template="Table" css="table table-striped table-sm table-hover" pos="0,2,4,2,f,f" layout="{{-2,-2,-2,-2},{-2,-2}}" scroll="n" html="n" header_rows="1" >
+					<form_script type="DataSource" language="SQL" >
+						<var name="ID" type="4" />
+						<var name="Letter" />
+						<var name="Waight" type="4" />
+						<script ><![CDATA[SELECT * FROM LetterWaight]]></script>
+					</form_script>
+					<cell type="label" name="ID" pos="0,0,0,0,c,c" />
+					<cell type="label" name="Letter" pos="1,0,1,0,c,c" />
+					<cell type="label" name="Waight" pos="2,0,2,0,c,c" />
+					<cell type="label" name="Button can open other pages." pos="3,0,3,0,c,c" />
+					<cell type="label" name="${ID}" template="Plain" pos="0,1,0,1,l,c" />
+					<cell type="label" name="${Letter}" template="Plain" pos="1,1,1,1,l,c" />
+					<cell type="label" name="${Waight}" template="Plain" pos="2,1,2,1,l,c" />
+					<cell type="button" name="More" template="Plain" css="btn btn-default btn-success" pos="3,1,3,1,c,c" ref_id="Report-18c7" />
+				</tableview>
+				<cell type="href" name="" disabled="${samplePageNumber&lt;1}" pos="0,3,0,3,l,c" glyph="FA-ANGLE_DOUBLE_LEFT" ref_id="Report-18c7" >
+					<var name="samplePageNumber" value="0" />
+				</cell>
+				<cell type="href" name="" disabled="${samplePageNumber&lt;1}" pos="1,3,1,3,l,c" glyph="FA-ANGLE_LEFT" ref_id="Report-18c7" >
+					<var name="samplePageNumber" value="${Math.max(0,samplePageNumber-1)}" />
+				</cell>
+				<cell type="label" name="Page ${samplePageNumber+1}" pos="2,3,2,3,l,c" />
+				<cell type="href" name="" disabled="${!sampleHasNextPage}" pos="3,3,3,3,l,c" glyph="FA-ANGLE_RIGHT" ref_id="Report-18c7" >
+					<var name="samplePageNumber" value="${( samplePageNumber+1 )}" />
+				</cell>
+			</body>
+		</form>
+	</layout>
+</project>
